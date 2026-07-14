@@ -1,0 +1,22 @@
+{
+  "protocol_version": 1,
+  "request_id": "example-service-bootstrap",
+  "title": "Example service credentials",
+  "description": "Store credentials without putting values in this manifest.",
+  "reference": "example.service.primary",
+  "allow_overwrite": false,
+  "fields": [
+    {
+      "id": "account",
+      "kind": "text",
+      "label": "Account name",
+      "required": true
+    },
+    {
+      "id": "token",
+      "kind": "secret",
+      "label": "API token",
+      "required": true
+    }
+  ]
+}

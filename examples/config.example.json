@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hosts": {
+    "production": {
+      "host": "broker.example.net",
+      "user": "secretbroker",
+      "identity_file": "/home/alice/.local/state/boho-secret-broker/id_ed25519_production",
+      "known_hosts_file": "/home/alice/.ssh/known_hosts",
+      "broker_command": "/usr/local/bin/boho-secret-broker-receiver",
+      "connect_timeout_seconds": 15
+    }
+  }
+}

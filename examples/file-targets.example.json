@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "targets": {
+    "example.service.signing-key": {
+      "path": "/opt/example/secrets/signing-key.pem",
+      "mode": "0600",
+      "max_bytes": 131072,
+      "content_format": "utf8",
+      "allow_overwrite": true,
+      "backup": true
+    }
+  }
+}

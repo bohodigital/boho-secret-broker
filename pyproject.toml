@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boho-secret-broker"
+version = "0.2.0"
+description = "Self-hosted, policy-gated secret and small-file delivery over OpenSSH"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Boho Secret Broker contributors"}]
+keywords = ["secrets", "ssh", "self-hosted", "automation", "devops"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security :: Cryptography",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/bohodigital/boho-secret-broker"
+Documentation = "https://github.com/bohodigital/boho-secret-broker#readme"
+Repository = "https://github.com/bohodigital/boho-secret-broker"
+Issues = "https://github.com/bohodigital/boho-secret-broker/issues"
+
+[project.scripts]
+boho-secret-broker = "boho_secret_broker.client:main"
+boho-secret-broker-receiver = "boho_secret_broker.receiver:main"
+boho-secret-broker-enroll = "boho_secret_broker.enroll:main"
+boho-secret-broker-install-key = "boho_secret_broker.authorized_key:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
