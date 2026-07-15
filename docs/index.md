@@ -11,6 +11,8 @@ Start here:
 - [Client handover](client-handover.md) describes the safe pattern available in
   version 0.2.0 and the limitations that remain.
 - [CLI reference](cli-reference.md) lists commands and exit behavior.
+- [Desktop GUI](gui.md) covers the cross-platform graphical client and its
+  offline demonstration mode.
 
 For operators and reviewers:
 

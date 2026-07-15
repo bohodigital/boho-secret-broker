@@ -115,7 +115,8 @@ Read the detailed [Architecture](docs/architecture.md) and
 - Automated promotion from quarantine.
 - A general recurring secret-consumer runner.
 - End-to-end payload sealing beyond SSH transport encryption.
-- A GUI or web dashboard.
+- A web dashboard. A cross-platform desktop GUI is available in the current
+  development tree and will ship in the next tagged release.
 
 Those items are tracked in the public [Roadmap](docs/roadmap.md).
 
@@ -160,6 +161,16 @@ boho-secret-broker-receiver --version
 boho-secret-broker-enroll --help
 boho-secret-broker-install-key --help
 ```
+
+The graphical client can be previewed safely without configuration or network
+access:
+
+```bash
+boho-secret-broker-gui --demo
+```
+
+See the [GUI guide](docs/gui.md) for normal operation, supported screens,
+security behavior, and offline demo mode.
 
 See [Installation](docs/installation.md) for receiver account, permissions,
 host-key, enrollment, upgrade, and removal instructions.
@@ -298,6 +309,7 @@ the [Operations guide](docs/operations.md) before production use.
 - [Operations](docs/operations.md)
 - [Receiver policy](docs/receiver-policy.md)
 - [CLI reference](docs/cli-reference.md)
+- [Desktop GUI](docs/gui.md)
 - [Security](SECURITY.md)
 - [Security audit](docs/security-audit.md)
 - [Roadmap](docs/roadmap.md)

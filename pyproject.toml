@@ -35,6 +35,7 @@ boho-secret-broker = "boho_secret_broker.client:main"
 boho-secret-broker-receiver = "boho_secret_broker.receiver:main"
 boho-secret-broker-enroll = "boho_secret_broker.enroll:main"
 boho-secret-broker-install-key = "boho_secret_broker.authorized_key:main"
+boho-secret-broker-gui = "boho_secret_broker.gui:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
