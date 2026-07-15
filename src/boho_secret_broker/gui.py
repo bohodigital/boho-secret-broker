@@ -151,7 +151,9 @@ class BrokerApp:
         root.update_idletasks()
         if manifest_path is not None and not demo:
             self._load_manifest(manifest_path)
-        self.show_view(initial_view)
+        self.show_view("overview")
+        if initial_view != "overview":
+            root.after(100, lambda: self.show_view(initial_view))
 
     def _configure_styles(self) -> None:
         style = self.ttk.Style(self.root)
