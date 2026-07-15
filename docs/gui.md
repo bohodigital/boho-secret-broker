@@ -81,3 +81,19 @@ The interface represents capabilities implemented today: receiver probe,
 encrypted record storage, and policy-targeted small-file delivery. Expiring
 client grants, quarantine, receipts, and approval-based promotion remain roadmap
 items and are not presented as active controls.
+
+## Headless screenshots
+
+The repository includes a Linux/Xvfb capture harness that renders the offline
+demo inside an isolated virtual display. It does not read or control the user's
+desktop, and demo mode cannot contact a receiver:
+
+```bash
+scripts/capture_gui_headless.sh artifacts/gui
+```
+
+The harness requires `python3-tk`, `xvfb`, `xdotool`, and ImageMagick. The
+manually dispatched `Headless GUI screenshots` workflow installs those tools in
+an ephemeral GitHub Actions runner and returns the four PNG files as a temporary
+workflow artifact. It has read-only repository permissions and receives no
+secrets.

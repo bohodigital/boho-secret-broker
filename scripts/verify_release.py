@@ -9,6 +9,10 @@ from pathlib import Path
 
 ALLOWED_SUFFIXES = {".py", ".md", ".json", ".toml"}
 ALLOWED_NAMES = {".gitattributes", ".gitignore", "LICENSE", "MANIFEST.in"}
+ALLOWED_PATHS = {
+    Path(".github/workflows/gui-screenshots.yml"),
+    Path("scripts/capture_gui_headless.sh"),
+}
 SECRET_PATTERNS = {
     "private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     "AWS access key": re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
@@ -39,7 +43,11 @@ def main() -> int:
             } or path.name.endswith(".egg-info"):
                 failures.append(f"generated/private directory is not allowed: {relative}")
             continue
-        if path.name not in ALLOWED_NAMES and path.suffix not in ALLOWED_SUFFIXES:
+        if (
+            relative not in ALLOWED_PATHS
+            and path.name not in ALLOWED_NAMES
+            and path.suffix not in ALLOWED_SUFFIXES
+        ):
             failures.append(f"unexpected file type: {relative}")
             continue
         try:
