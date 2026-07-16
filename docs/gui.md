@@ -51,12 +51,36 @@ as `python3-tk`.
 
 ## Screens
 
-- **Overview** shows the active profile, transport, and available operations.
-- **Store a secret** loads a value-free manifest, renders its fields, masks
-  secret inputs, and performs the existing protocol-v1 `store` action.
-- **Send a small file** sends a local file to a host-controlled target alias
-  using the existing checksummed `put_file` action.
-- **Connection** shows and probes the configured forced-command SSH path.
+### Overview
+
+![Desktop overview with transfer operations and connection status](images/boho-secret-broker-overview.png)
+
+The overview keeps the two transfer operations and active connection posture in
+one place. The mosaic is a compact product mark, not a separate control.
+
+### Store a secret
+
+![Masked secret form driven by a value-free manifest](images/boho-secret-broker-store.png)
+
+The form is generated from a reviewed, value-free manifest. Secret inputs are
+masked, overwrite remains explicit, and the existing protocol-v1 `store` action
+performs the transfer.
+
+### Send a small file
+
+![Small file transfer using a receiver-controlled target alias](images/boho-secret-broker-file.png)
+
+The client selects a local file and an approved target alias. It never chooses
+or displays a receiver path. The receiver resolves the alias, checks the size,
+format, checksum, and overwrite policy, then performs the atomic write.
+
+### Connection
+
+![Connection screen showing the fixed SSH trust boundaries](images/boho-secret-broker-connection.png)
+
+The connection view exposes the four implemented boundaries: pinned host
+identity, dedicated client identity, forced server command, and metadata-only
+audit output.
 
 The GUI does not expose shell commands, receiver paths, secret retrieval,
 service restarts, or unrestricted SCP/SFTP.
@@ -84,16 +108,54 @@ items and are not presented as active controls.
 
 ## Headless screenshots
 
-The repository includes a Linux/Xvfb capture harness that renders the offline
-demo inside an isolated virtual display. It does not read or control the user's
-desktop, and demo mode cannot contact a receiver:
+The screenshots above come from the real Tk application, not a mockup. The
+repository includes a reusable Linux/Xvfb harness that renders the offline demo
+inside an isolated virtual display. It does not read or control the user's
+desktop, and demo mode cannot contact a receiver.
+
+### Local Linux capture
+
+Install the display-only dependencies. Debian and Ubuntu use:
 
 ```bash
+sudo apt-get install python3-tk xvfb xdotool imagemagick
+```
+
+Install the project, then run:
+
+```bash
+python -m pip install --no-deps .
 scripts/capture_gui_headless.sh artifacts/gui
 ```
 
-The harness requires `python3-tk`, `xvfb`, `xdotool`, and ImageMagick. The
-manually dispatched `Headless GUI screenshots` workflow installs those tools in
-an ephemeral GitHub Actions runner and returns the four PNG files as a temporary
-workflow artifact. It has read-only repository permissions and receives no
-secrets.
+The harness performs the following bounded sequence:
+
+1. Starts one 1400×900 Xvfb display with TCP listening disabled.
+2. Launches each GUI view using `--demo`, one process at a time.
+3. Locates only the visible `Boho Secret Broker` window on that display.
+4. Captures that window to a metadata-stripped PNG.
+5. Terminates the GUI and virtual display through a shell cleanup trap.
+
+The output directory receives `overview`, `store`, `file`, and `connection`
+PNGs. Demo values use `example.*` identifiers and the demo controller cannot
+call the SSH transport.
+
+### GitHub Actions capture
+
+Open **Actions → Headless GUI screenshots → Run workflow**. The manually
+dispatched workflow installs the same tools in an ephemeral Ubuntu runner and
+returns the four PNG files as the temporary `boho-secret-broker-gui` artifact.
+The job has read-only repository permissions, receives no secrets, and retains
+the artifact for seven days.
+
+### Reusing the pattern
+
+For another Tk project, copy the shell harness and change three values:
+
+- the module and arguments used to launch the application;
+- the title matched by `xdotool search`; and
+- the list of views passed to `capture_view`.
+
+Keep the application in an offline or fixture-backed mode, disable X11 TCP,
+capture a specific window rather than the root display, strip PNG metadata, and
+always terminate child processes in a trap.

@@ -1,5 +1,24 @@
 # Boho Secret Broker
 
+[![CI](https://github.com/bohodigital/boho-secret-broker/actions/workflows/ci.yml/badge.svg)](https://github.com/bohodigital/boho-secret-broker/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2F6B55.svg)](LICENSE)
+[![Transport: OpenSSH](https://img.shields.io/badge/Transport-OpenSSH-D76A45?logo=openssh&logoColor=white)](docs/architecture.md)
+[![No hosted relay](https://img.shields.io/badge/Hosted_relay-none-123B39)](docs/how-it-works.md)
+
+<p align="center">
+  <img src="docs/images/boho-secret-broker-overview.png" alt="Boho Secret Broker desktop overview" width="920">
+</p>
+
+<p align="center">
+  <a href="docs/installation.md">Install</a> ·
+  <a href="docs/gui.md">Desktop GUI</a> ·
+  <a href="docs/cli-reference.md">CLI</a> ·
+  <a href="docs/architecture.md">Architecture</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
 Boho Secret Broker is a small, self-hosted tool for moving passwords, API
 tokens, private keys, certificates, and small configuration files over SSH
 without putting their values in chat, email, command arguments, request files,
@@ -18,6 +37,31 @@ or required vendor account.
 
 > Version 0.2.0 is alpha software. Use dummy credentials in a disposable
 > receiver account before considering production use.
+
+## Desktop client
+
+The optional Tk desktop client uses the same validated payload builders and SSH
+transport as the CLI. It adds no hosted service, browser session, telemetry, or
+second receiver protocol.
+
+| Secret records | Managed files |
+| --- | --- |
+| ![Masked secret form driven by a value-free manifest](docs/images/boho-secret-broker-store.png) | ![Small file transfer using a host-controlled target alias](docs/images/boho-secret-broker-file.png) |
+| Values are entered locally into a value-free manifest and secret fields are masked. | The client sends an approved alias; the receiver—not the client—selects the destination path. |
+
+| Connection boundaries |
+| --- |
+| ![Connection screen showing the fixed SSH boundaries](docs/images/boho-secret-broker-connection.png) |
+| The connection view makes host-key checking, the dedicated transfer identity, forced command, and metadata-only audit boundary visible. |
+
+Run the public dummy-data interface without a receiver or network action:
+
+```bash
+boho-secret-broker-gui --demo
+```
+
+See the [desktop GUI guide](docs/gui.md), including the reproducible headless
+screenshot workflow used for these images.
 
 ## What it is for
 
