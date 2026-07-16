@@ -24,6 +24,13 @@ classifiers = [
 ]
 dependencies = []
 
+[project.optional-dependencies]
+dev = [
+  "bandit>=1.9,<2",
+  "mypy>=1.15,<3",
+  "ruff>=0.11,<1",
+]
+
 [project.urls]
 Homepage = "https://github.com/bohodigital/boho-secret-broker"
 Documentation = "https://github.com/bohodigital/boho-secret-broker#readme"
@@ -35,6 +42,7 @@ boho-secret-broker = "boho_secret_broker.client:main"
 boho-secret-broker-receiver = "boho_secret_broker.receiver:main"
 boho-secret-broker-enroll = "boho_secret_broker.enroll:main"
 boho-secret-broker-install-key = "boho_secret_broker.authorized_key:main"
+boho-secret-broker-gui = "boho_secret_broker.gui:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

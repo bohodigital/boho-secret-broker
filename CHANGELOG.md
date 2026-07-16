@@ -2,6 +2,16 @@
 
 All notable public changes are recorded here.
 
+## Unreleased
+
+### Added
+
+- Cross-platform Tk desktop GUI backed by the existing audited client functions.
+- Offline demo mode using public dummy data with no network or broker logging.
+- Overview, secret-record, managed-file, and connection screens.
+- GUI payload-model regression tests and public usage documentation.
+- Isolated Xvfb screenshot harness and manually dispatched CI artifact workflow.
+
 ## 0.2.0 - 2026-07-14
 
 ### Added
